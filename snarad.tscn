@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dm82goyfecpc6"]
+
+[ext_resource type="Script" uid="uid://bcsvak347u04t" path="res://snarad.gd" id="1_i6xdj"]
+[ext_resource type="Texture2D" uid="uid://cyphmxrsx28x1" path="res://fire_ball.svg" id="2_i6xdj"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pmgwt"]
+radius = 14.422205
+
+[node name="Snarad" type="Area2D" unique_id=385715646]
+script = ExtResource("1_i6xdj")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1617670574]
+modulate = Color(0.7541828, 0.34812534, 3.85046e-07, 1)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_i6xdj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1513350482]
+shape = SubResource("CircleShape2D_pmgwt")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

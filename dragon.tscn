@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://iml6e6eqba25"]
+
+[ext_resource type="Texture2D" uid="uid://b2lkmoxo3ycpw" path="res://dragon_.svg" id="1_n6spy"]
+[ext_resource type="Script" uid="uid://brdelktd68o4s" path="res://dragon.gd" id="2_qxdfn"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pmgwt"]
+radius = 1254.7944
+
+[node name="Dragon" type="Sprite2D" unique_id=1708847868]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_n6spy")
+script = ExtResource("2_qxdfn")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=38924223]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1375021094]
+position = Vector2(9.999999, 9.9999695)
+shape = SubResource("CircleShape2D_pmgwt")
+
+[node name="Timer" type="Timer" parent="." unique_id=1852575402]
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

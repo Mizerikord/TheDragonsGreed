@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://vyfp7tcelk60"]
+
+[ext_resource type="Script" uid="uid://bka257pm6ov0b" path="res://enemies.gd" id="1_us7v2"]
+[ext_resource type="Texture2D" uid="uid://bu7luen35shy2" path="res://images/enemies/gnom_king_sprite.png" id="2_us7v2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rs517"]
+atlas = ExtResource("2_us7v2")
+region = Rect2(250, 0, 250, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_funrv"]
+atlas = ExtResource("2_us7v2")
+region = Rect2(250, 250, 250, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nqck5"]
+atlas = ExtResource("2_us7v2")
+region = Rect2(0, 250, 250, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hn62q"]
+atlas = ExtResource("2_us7v2")
+region = Rect2(0, 0, 250, 250)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pmgwt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rs517")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_funrv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nqck5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hn62q")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pmgwt"]
+size = Vector2(74.70784, 95.45282)
+
+[node name="BossGnomKing" type="PathFollow2D" unique_id=2005051570]
+rotation = 0.0061854883
+rotates = false
+loop = false
+script = ExtResource("1_us7v2")
+max_hp = 1500.0
+gold_reward = 100
+is_boss = true
+bestiary_id = "boss_gnom"
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1774139811]
+position = Vector2(0.80204654, -32.005573)
+scale = Vector2(0.3, 0.379)
+sprite_frames = SubResource("SpriteFrames_pmgwt")
+autoplay = "default"
+frame_progress = 0.4503524
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1442017209 groups=["enemies"]]
+position = Vector2(4.012295, 1.9752218)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=20380343]
+position = Vector2(-1.8556347, -33.494728)
+shape = SubResource("RectangleShape2D_pmgwt")
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=585573630]
+modulate = Color(1, 0, 0, 1)
+offset_left = -33.531315
+offset_top = -85.79423
+offset_right = 39.244427
+offset_bottom = -79.8787
+value = 100.0
+show_percentage = false
+
+[node name="SlowTimer" type="Timer" parent="." unique_id=1080630821]
+one_shot = true
+
+[node name="PoisonTimer" type="Timer" parent="." unique_id=102267255]
+
+[connection signal="timeout" from="SlowTimer" to="." method="_on_slow_timer_timeout"]
+[connection signal="timeout" from="PoisonTimer" to="." method="_on_poison_timer_timeout"]

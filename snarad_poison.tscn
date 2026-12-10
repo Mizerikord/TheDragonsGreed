@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://b28gge75e2536"]
+
+[ext_resource type="Script" uid="uid://bpbj1ky76ehuf" path="res://snarad_poison.gd" id="1_t8ice"]
+[ext_resource type="Texture2D" uid="uid://n8ad53ydebpq" path="res://images/poison_ball.png" id="2_t8ice"]
+[ext_resource type="AudioStream" uid="uid://cq5wybkje8kv0" path="res://sounds/poison.ogg" id="3_y0w33"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pmgwt"]
+radius = 14.422205
+
+[node name="Snarad_poison" type="Area2D" unique_id=385715646]
+modulate = Color(0, 0.49019608, 1, 1)
+z_index = -1
+script = ExtResource("1_t8ice")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1617670574]
+position = Vector2(-2.0000017, -0.49999952)
+scale = Vector2(0.054313093, 0.070559606)
+texture = ExtResource("2_t8ice")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1513350482]
+shape = SubResource("CircleShape2D_pmgwt")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1224908166]
+stream = ExtResource("3_y0w33")
+volume_db = -8.0
+autoplay = true
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://dq0j5vahxs5bi"]
+
+[ext_resource type="Script" uid="uid://c3ibu7ssl7spk" path="res://snarad_fire.gd" id="1_37aif"]
+[ext_resource type="Texture2D" uid="uid://6y4p7ngbwm05" path="res://fiire_stream.svg" id="2_37aif"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pmgwt"]
+radius = 14.422205
+
+[node name="Snarad_fire" type="Area2D" unique_id=385715646]
+z_index = 10
+script = ExtResource("1_37aif")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1617670574]
+position = Vector2(-5.9999995, -24.999998)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_37aif")
+centered = false
+offset = Vector2(0, -32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1513350482]
+position = Vector2(14, 0)
+shape = SubResource("CircleShape2D_pmgwt")
+
+[node name="Timer" type="Timer" parent="." unique_id=624813116]
+wait_time = 1.4
+autostart = true
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

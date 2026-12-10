@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://co3mrf7xarnhc"]
+
+[ext_resource type="Script" uid="uid://bka257pm6ov0b" path="res://enemies.gd" id="1_g5tt5"]
+[ext_resource type="Texture2D" uid="uid://ce8js6om77g4w" path="res://zombie.svg" id="2_fqt3r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pmgwt"]
+size = Vector2(46.933685, 82.35307)
+
+[node name="Enemies" type="PathFollow2D" unique_id=2005051570 groups=["enemies"]]
+rotation = 0.0061854883
+rotates = false
+loop = false
+script = ExtResource("1_g5tt5")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1770572430]
+position = Vector2(2.9937515, -1.0185547)
+scale = Vector2(0.10772483, 0.15621042)
+texture = ExtResource("2_fqt3r")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1442017209 groups=["enemies"]]
+position = Vector2(3.0123138, 1.9814072)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=20380343]
+position = Vector2(-1.2569603, -7.3132725)
+shape = SubResource("RectangleShape2D_pmgwt")
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=585573630]
+offset_left = -24.401596
+offset_top = -64.8503
+offset_right = 27.194778
+offset_bottom = -52.596695
+value = 100.0
+show_percentage = false
+
+[node name="SlowTimer" type="Timer" parent="." unique_id=1924010344]
+one_shot = true
+
+[node name="PoisonTimer" type="Timer" parent="." unique_id=1462807539]
+
+[connection signal="timeout" from="SlowTimer" to="." method="_on_slow_timer_timeout"]
+[connection signal="timeout" from="PoisonTimer" to="." method="_on_poison_timer_timeout"]

@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dq0j5vahxs5bi"]
+
+[ext_resource type="Script" uid="uid://c3ibu7ssl7spk" path="res://snarad_fire.gd" id="1_37aif"]
+[ext_resource type="Texture2D" uid="uid://bka0xxsukkbgg" path="res://images/flame_wall.png" id="2_37aif"]
+[ext_resource type="AudioStream" uid="uid://bcqdwl3chlqrg" path="res://sounds/fire_wall.ogg" id="3_khxa8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_khxa8"]
+size = Vector2(20, 40)
+
+[node name="Snarad_fire" type="Area2D" unique_id=385715646]
+z_index = -1
+script = ExtResource("1_37aif")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1617670574]
+position = Vector2(0.9193852, -6.4596534e-06)
+rotation = 1.5707964
+scale = Vector2(0.1998575, 0.3469566)
+texture = ExtResource("2_37aif")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1513350482]
+shape = SubResource("RectangleShape2D_khxa8")
+
+[node name="Timer" type="Timer" parent="." unique_id=624813116]
+wait_time = 1.4
+autostart = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1730337535]
+stream = ExtResource("3_khxa8")
+autoplay = true
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

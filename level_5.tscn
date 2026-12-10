@@ -1,0 +1,604 @@
+[gd_scene format=3 uid="uid://cfxorj1ymos0u"]
+
+[ext_resource type="Script" uid="uid://dlae4663gauax" path="res://node_2d.gd" id="1_jiqp1"]
+[ext_resource type="PackedScene" uid="uid://b7q5iruxg7jrt" path="res://gnezdo.tscn" id="2_uws32"]
+[ext_resource type="Texture2D" uid="uid://dq0epv8grk80f" path="res://images/texture/level_5_bgc.jpg" id="3_jda3s"]
+[ext_resource type="Script" uid="uid://dwksktpxtlkju" path="res://path_2d.gd" id="4_o1mlc"]
+[ext_resource type="PackedScene" uid="uid://b8g2t27g6qry4" path="res://zombie.tscn" id="5_jda3s"]
+[ext_resource type="PackedScene" uid="uid://b674wly80bv3u" path="res://knights.tscn" id="6_gsy6j"]
+[ext_resource type="PackedScene" uid="uid://cdon6g062t1fh" path="res://knight_on_horse.tscn" id="7_tkh5q"]
+[ext_resource type="PackedScene" uid="uid://ciynyl143dd8u" path="res://gnom.tscn" id="8_oa4pn"]
+[ext_resource type="PackedScene" uid="uid://r6vpjkk1p6kd" path="res://goblin.tscn" id="9_ad8pm"]
+[ext_resource type="PackedScene" uid="uid://5c80yj4elf8i" path="res://golem.tscn" id="10_q0h4m"]
+[ext_resource type="Texture2D" uid="uid://n7ys402go7nc" path="res://images/way.jpg" id="11_q0h4m"]
+[ext_resource type="PackedScene" uid="uid://boyv1rb105dbr" path="res://wizard.tscn" id="11_w3lgi"]
+[ext_resource type="PackedScene" uid="uid://bo3ogd5tkomot" path="res://flybat.tscn" id="12_jegxy"]
+[ext_resource type="Texture2D" uid="uid://c46gv2or804hu" path="res://zoloto.svg" id="12_w3lgi"]
+[ext_resource type="PackedScene" uid="uid://77b0kmc32uvq" path="res://wolf.tscn" id="13_1bbjl"]
+[ext_resource type="Texture2D" uid="uid://cuvvjmdg4w33q" path="res://images/flame.svg" id="13_jda3s"]
+[ext_resource type="Texture2D" uid="uid://b47o5jga6ed1q" path="res://images/ice.svg" id="14_gsy6j"]
+[ext_resource type="PackedScene" uid="uid://cavn4775xm85v" path="res://ankilo.tscn" id="14_q0h4m"]
+[ext_resource type="PackedScene" uid="uid://cik7fiuaa7yva" path="res://bes.tscn" id="15_jegxy"]
+[ext_resource type="Texture2D" uid="uid://bugpd77v8to5g" path="res://images/poison.svg" id="15_tkh5q"]
+[ext_resource type="PackedScene" uid="uid://beht88oef6qgg" path="res://boss_tirano.tscn" id="15_w3lgi"]
+[ext_resource type="Texture2D" uid="uid://d5ntu5gd443m" path="res://images/lightning.svg" id="16_oa4pn"]
+[ext_resource type="PackedScene" uid="uid://bstd38euqb65h" path="res://demon.tscn" id="17_w3lgi"]
+[ext_resource type="AudioStream" uid="uid://8rrb00tto4px" path="res://sounds/volcano.ogg" id="24_jegxy"]
+
+[sub_resource type="Curve2D" id="Curve2D_0hol4"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 23, 317, 0, 0, 0, 0, 240, 316, 0, 0, 0, 0, 240, 436, 0, 0, 0, 0, 872, 436, 0, 0, 0, 0, 872, 316, 0, 0, 0, 0, 1099, 317)
+}
+point_count = 6
+
+[sub_resource type="Curve2D" id="Curve2D_gsy6j"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 24.202438, 456, 0, 0, 0, 0, 242.02437, 456, 0, 0, 0, 0, 242.02437, 344, 0, 0, 0, 0, 879.3552, 344, 0, 0, 0, 0, 879.3552, 456, 0, 0, 0, 0, 1105.2446, 456)
+}
+point_count = 6
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_spb6k"]
+
+[node name="Node2D" type="Node2D" unique_id=1944618551]
+script = ExtResource("1_jiqp1")
+next_level_scene = "uid://ji4mapnur3io"
+
+[node name="Gnezda" type="Node2D" parent="." unique_id=567070504]
+position = Vector2(0, 48)
+
+[node name="Gnezdo" parent="Gnezda" unique_id=1989280840 instance=ExtResource("2_uws32")]
+position = Vector2(401, 267)
+
+[node name="Gnezdo6" parent="Gnezda" unique_id=1131479889 instance=ExtResource("2_uws32")]
+position = Vector2(176, 383)
+
+[node name="Gnezdo7" parent="Gnezda" unique_id=1638451142 instance=ExtResource("2_uws32")]
+position = Vector2(176, 266)
+
+[node name="Gnezdo8" parent="Gnezda" unique_id=1380386240 instance=ExtResource("2_uws32")]
+position = Vector2(305, 389)
+
+[node name="Gnezdo9" parent="Gnezda" unique_id=822909915 instance=ExtResource("2_uws32")]
+position = Vector2(305, 265)
+
+[node name="Gnezdo10" parent="Gnezda" unique_id=564816295 instance=ExtResource("2_uws32")]
+position = Vector2(401, 391)
+
+[node name="Gnezdo2" parent="Gnezda" unique_id=1254080272 instance=ExtResource("2_uws32")]
+position = Vector2(498, 390)
+
+[node name="Gnezdo3" parent="Gnezda" unique_id=1375466457 instance=ExtResource("2_uws32")]
+position = Vector2(496, 267)
+
+[node name="Gnezdo4" parent="Gnezda" unique_id=1031608881 instance=ExtResource("2_uws32")]
+position = Vector2(601, 389)
+
+[node name="Gnezdo16" parent="Gnezda" unique_id=1622259726 instance=ExtResource("2_uws32")]
+position = Vector2(938, 267)
+
+[node name="Gnezdo5" parent="Gnezda" unique_id=1904821363 instance=ExtResource("2_uws32")]
+position = Vector2(601, 268)
+
+[node name="Gnezdo11" parent="Gnezda" unique_id=1555369110 instance=ExtResource("2_uws32")]
+position = Vector2(937, 382)
+
+[node name="Gnezdo12" parent="Gnezda" unique_id=2046905590 instance=ExtResource("2_uws32")]
+position = Vector2(810, 390)
+
+[node name="Gnezdo13" parent="Gnezda" unique_id=1064965545 instance=ExtResource("2_uws32")]
+position = Vector2(808, 267)
+
+[node name="Gnezdo14" parent="Gnezda" unique_id=2018736615 instance=ExtResource("2_uws32")]
+position = Vector2(705, 389)
+
+[node name="Gnezdo15" parent="Gnezda" unique_id=248588549 instance=ExtResource("2_uws32")]
+position = Vector2(704, 268)
+
+[node name="Gnezdo17" parent="Gnezda" unique_id=1839317588 instance=ExtResource("2_uws32")]
+position = Vector2(296, 164)
+
+[node name="Gnezdo18" parent="Gnezda" unique_id=1028944351 instance=ExtResource("2_uws32")]
+position = Vector2(400, 164)
+
+[node name="Gnezdo19" parent="Gnezda" unique_id=1176574569 instance=ExtResource("2_uws32")]
+position = Vector2(504, 164)
+
+[node name="Gnezdo20" parent="Gnezda" unique_id=1655567183 instance=ExtResource("2_uws32")]
+position = Vector2(608, 164)
+
+[node name="Gnezdo21" parent="Gnezda" unique_id=1423270214 instance=ExtResource("2_uws32")]
+position = Vector2(712, 164)
+
+[node name="Gnezdo22" parent="Gnezda" unique_id=1441469734 instance=ExtResource("2_uws32")]
+position = Vector2(816, 164)
+
+[node name="Gnezdo23" parent="Gnezda" unique_id=1880298722 instance=ExtResource("2_uws32")]
+position = Vector2(296, 492)
+
+[node name="Gnezdo24" parent="Gnezda" unique_id=515695229 instance=ExtResource("2_uws32")]
+position = Vector2(400, 492)
+
+[node name="Gnezdo25" parent="Gnezda" unique_id=869103742 instance=ExtResource("2_uws32")]
+position = Vector2(504, 492)
+
+[node name="Gnezdo26" parent="Gnezda" unique_id=1521067966 instance=ExtResource("2_uws32")]
+position = Vector2(608, 492)
+
+[node name="Gnezdo27" parent="Gnezda" unique_id=260641282 instance=ExtResource("2_uws32")]
+position = Vector2(712, 492)
+
+[node name="Gnezdo28" parent="Gnezda" unique_id=1958192692 instance=ExtResource("2_uws32")]
+position = Vector2(821, 492)
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1332640688]
+z_index = -10
+position = Vector2(640, 360)
+scale = Vector2(0.66666675, 0.5)
+texture = ExtResource("3_jda3s")
+
+[node name="Path2D" type="Path2D" parent="." unique_id=1177267889 node_paths=PackedStringArray("extra_path")]
+position = Vector2(0, 52)
+curve = SubResource("Curve2D_0hol4")
+script = ExtResource("4_o1mlc")
+available_enemies = Array[PackedScene]([ExtResource("5_jda3s"), ExtResource("6_gsy6j"), ExtResource("7_tkh5q"), ExtResource("8_oa4pn"), ExtResource("9_ad8pm"), ExtResource("10_q0h4m"), ExtResource("11_w3lgi"), ExtResource("12_jegxy"), ExtResource("13_1bbjl"), ExtResource("14_q0h4m"), ExtResource("15_jegxy")])
+boss_scenes = Array[PackedScene]([ExtResource("15_w3lgi"), ExtResource("17_w3lgi")])
+extra_path = NodePath("../Path2D2")
+next_level_index = 1
+map_hp_bonus = 0.8
+
+[node name="Timer" type="Timer" parent="Path2D" unique_id=143141828]
+wait_time = 2.0
+autostart = true
+
+[node name="Line2D" type="Line2D" parent="Path2D" unique_id=1734548931]
+z_index = -8
+texture_repeat = 2
+points = PackedVector2Array(208, 360)
+width = 45.0
+texture = ExtResource("11_q0h4m")
+texture_mode = 1
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Path2D2" type="Path2D" parent="." unique_id=906353368]
+position = Vector2(0, -88)
+scale = Vector2(0.9916357, 1)
+curve = SubResource("Curve2D_gsy6j")
+
+[node name="Line2D" type="Line2D" parent="Path2D2" unique_id=778070459]
+z_index = -8
+texture_repeat = 2
+points = PackedVector2Array(208, 360)
+width = 45.0
+texture = ExtResource("11_q0h4m")
+texture_mode = 1
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Zoloto" type="Sprite2D" parent="." unique_id=1516448080]
+position = Vector2(1099, 347)
+texture = ExtResource("12_w3lgi")
+
+[node name="Label" type="Label" parent="." unique_id=1457811113]
+offset_left = 1024.0
+offset_top = 240.0
+offset_right = 1168.0
+offset_bottom = 272.0
+horizontal_alignment = 1
+
+[node name="CardUI" type="CanvasLayer" parent="." unique_id=1584830993]
+process_mode = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CardUI" unique_id=1111244661]
+visible = false
+propagate_maximum_size = false
+clip_contents = true
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -288.0
+offset_top = 64.0
+offset_right = 288.0
+offset_bottom = 191.0
+grow_horizontal = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="Card1" type="Button" parent="CardUI/HBoxContainer" unique_id=1885705547]
+z_index = 5
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 2
+
+[node name="VBoxContainer1" type="VBoxContainer" parent="CardUI/HBoxContainer/Card1" unique_id=964087368]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 15
+
+[node name="Control1" type="Control" parent="CardUI/HBoxContainer/Card1/VBoxContainer1" unique_id=1662273601]
+custom_minimum_size = Vector2(0, 2)
+custom_maximum_size = Vector2(-1, 2)
+layout_mode = 2
+
+[node name="TextureRect1" type="TextureRect" parent="CardUI/HBoxContainer/Card1/VBoxContainer1" unique_id=1612901298]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CardLabel1" type="Label" parent="CardUI/HBoxContainer/Card1/VBoxContainer1" unique_id=1879801689]
+layout_mode = 2
+size_flags_vertical = 2
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Card2" type="Button" parent="CardUI/HBoxContainer" unique_id=808615526]
+z_index = 5
+propagate_maximum_size = true
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 2
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="CardUI/HBoxContainer/Card2" unique_id=370072904]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 15
+
+[node name="Control2" type="Control" parent="CardUI/HBoxContainer/Card2/VBoxContainer2" unique_id=1843964136]
+custom_minimum_size = Vector2(0, 2)
+custom_maximum_size = Vector2(-1, 2)
+layout_mode = 2
+
+[node name="TextureRect2" type="TextureRect" parent="CardUI/HBoxContainer/Card2/VBoxContainer2" unique_id=2045460193]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CardLabel2" type="Label" parent="CardUI/HBoxContainer/Card2/VBoxContainer2" unique_id=2044870631]
+layout_mode = 2
+size_flags_vertical = 2
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Card3" type="Button" parent="CardUI/HBoxContainer" unique_id=274845103]
+z_index = 5
+propagate_maximum_size = true
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 2
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="CardUI/HBoxContainer/Card3" unique_id=197088453]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 15
+
+[node name="Control3" type="Control" parent="CardUI/HBoxContainer/Card3/VBoxContainer3" unique_id=894602648]
+custom_minimum_size = Vector2(0, 2)
+custom_maximum_size = Vector2(-1, 2)
+layout_mode = 2
+
+[node name="TextureRect3" type="TextureRect" parent="CardUI/HBoxContainer/Card3/VBoxContainer3" unique_id=904640085]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CardLabel3" type="Label" parent="CardUI/HBoxContainer/Card3/VBoxContainer3" unique_id=514467032]
+layout_mode = 2
+size_flags_vertical = 2
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="WaveLabel" type="Label" parent="." unique_id=1836801104]
+offset_left = 1024.0
+offset_top = 32.0
+offset_right = 1151.0
+offset_bottom = 64.0
+
+[node name="SpeedButton" type="Button" parent="." unique_id=1984195420]
+offset_left = 20.0
+offset_top = 80.0
+offset_right = 130.0
+offset_bottom = 111.0
+text = "Скорость: x1"
+
+[node name="GameOverUI" type="CanvasLayer" parent="." unique_id=1868951765]
+process_mode = 3
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="GameOverUI" unique_id=2101182559]
+modulate = Color(0, 0, 0, 0.49019608)
+z_index = 10
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GameOverUI" unique_id=569426637]
+z_index = 10
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -256.0
+offset_top = -128.0
+offset_right = 256.0
+offset_bottom = 128.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+alignment = 1
+
+[node name="Label" type="Label" parent="GameOverUI/VBoxContainer" unique_id=1488130396]
+z_index = 11
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 36
+text = "СОКРОВИЩА РАЗГРАБЛЕНЫ"
+horizontal_alignment = 1
+
+[node name="RestartButton" type="Button" parent="GameOverUI/VBoxContainer" unique_id=684737631]
+custom_minimum_size = Vector2(220, 60)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0, 0.8745098, 0, 1)
+text = "Играть снова"
+
+[node name="MenuButton" type="Button" parent="GameOverUI" unique_id=1186900521]
+offset_left = 384.0
+offset_top = 432.0
+offset_right = 896.0
+offset_bottom = 496.0
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.8745098, 0.49803922, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "В меню"
+
+[node name="VictoryUI" type="CanvasLayer" parent="." unique_id=1346684976]
+process_mode = 3
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="VictoryUI" unique_id=534826910]
+modulate = Color(0, 0, 0, 0.49019608)
+z_index = 10
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VictoryUI" unique_id=421499273]
+z_index = 10
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -256.0
+offset_top = -128.0
+offset_right = 256.0
+offset_bottom = 128.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+alignment = 1
+
+[node name="Label" type="Label" parent="VictoryUI/VBoxContainer" unique_id=1917258547]
+z_index = 11
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+theme_override_font_sizes/font_size = 36
+text = "ПОБЕДА! СОКРОВИЩА ЗАЩИЩЕНЫ!"
+horizontal_alignment = 1
+
+[node name="VictoryMenuButton" type="Button" parent="VictoryUI/VBoxContainer" unique_id=1828974515]
+custom_minimum_size = Vector2(220, 60)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0, 0.8745098, 0, 1)
+text = "В главное меню"
+
+[node name="NextLevelButton" type="Button" parent="VictoryUI/VBoxContainer" unique_id=307972205]
+custom_minimum_size = Vector2(220, 60)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0, 0.8745098, 0, 1)
+text = "Следующий урвоень"
+
+[node name="GemsLabel" type="Label" parent="." unique_id=1583501674]
+offset_left = 792.0
+offset_right = 896.0
+offset_bottom = 32.0
+
+[node name="PauseButton" type="Button" parent="." unique_id=1160272013]
+custom_minimum_size = Vector2(110, 40)
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 130.0
+offset_bottom = 62.0
+theme_override_font_sizes/font_size = 24
+text = "II"
+
+[node name="PauseUI" type="CanvasLayer" parent="." unique_id=100941762]
+process_mode = 3
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="PauseUI" unique_id=66519386]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.2, 0, 0.30980393, 0.627451)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PauseUI" unique_id=1247392716]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="PauseUI/VBoxContainer" unique_id=268777246]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "ПАУЗА"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="PauseUI/VBoxContainer" unique_id=784037585]
+custom_minimum_size = Vector2(240, 55)
+layout_mode = 2
+text = "Продолжить"
+
+[node name="QuitToMenuButton" type="Button" parent="PauseUI/VBoxContainer" unique_id=1356701102]
+custom_minimum_size = Vector2(240, 55)
+layout_mode = 2
+text = "в меню"
+
+[node name="SkillsBar" type="HBoxContainer" parent="." unique_id=1949795387]
+offset_left = 900.0
+offset_top = 600.0
+offset_right = 1074.0
+offset_bottom = 685.0
+
+[node name="SkillBtn1" type="Button" parent="SkillsBar" unique_id=1695868707]
+custom_minimum_size = Vector2(60, 60)
+custom_maximum_size = Vector2(75, 75)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+expand_icon = true
+
+[node name="SkillBtn2" type="Button" parent="SkillsBar" unique_id=618962191]
+custom_minimum_size = Vector2(60, 60)
+custom_maximum_size = Vector2(75, 75)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+expand_icon = true
+
+[node name="DragonLevelsBox" type="PanelContainer" parent="." unique_id=358639316]
+offset_left = 24.0
+offset_top = 569.0
+offset_right = 93.0
+offset_bottom = 697.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_spb6k")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="DragonLevelsBox" unique_id=1225267498]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="DragonLevelsBox/VBoxContainer" unique_id=119505887]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="DragonLevelsBox/VBoxContainer/HBoxContainer" unique_id=1985205124]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("13_jda3s")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="FireLvlLabel" type="Label" parent="DragonLevelsBox/VBoxContainer/HBoxContainer" unique_id=540863921]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "Огонь"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="DragonLevelsBox/VBoxContainer" unique_id=670317876]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="DragonLevelsBox/VBoxContainer/HBoxContainer2" unique_id=751838881]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("14_gsy6j")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="IceLvlLabel" type="Label" parent="DragonLevelsBox/VBoxContainer/HBoxContainer2" unique_id=944019573]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "Лед"
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="DragonLevelsBox/VBoxContainer" unique_id=1989458085]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="DragonLevelsBox/VBoxContainer/HBoxContainer3" unique_id=632907693]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("15_tkh5q")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PoisonLvlLabel" type="Label" parent="DragonLevelsBox/VBoxContainer/HBoxContainer3" unique_id=2100237171]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "Яд"
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="DragonLevelsBox/VBoxContainer" unique_id=1978657201]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="DragonLevelsBox/VBoxContainer/HBoxContainer4" unique_id=2070481778]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("16_oa4pn")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LightningLvlLabel" type="Label" parent="DragonLevelsBox/VBoxContainer/HBoxContainer4" unique_id=474743703]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "Молния"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1998463803]
+process_mode = 3
+stream = ExtResource("24_jegxy")
+volume_db = -10.0
+autoplay = true
+
+[connection signal="timeout" from="Path2D/Timer" to="Path2D" method="_on_timer_timeout"]
+[connection signal="pressed" from="CardUI/HBoxContainer/Card1" to="." method="_on_card_1_pressed"]
+[connection signal="pressed" from="CardUI/HBoxContainer/Card2" to="." method="_on_card_2_pressed"]
+[connection signal="pressed" from="CardUI/HBoxContainer/Card3" to="." method="_on_card_3_pressed"]
+[connection signal="pressed" from="SpeedButton" to="." method="_on_speed_button_pressed"]
+[connection signal="pressed" from="GameOverUI/VBoxContainer/RestartButton" to="." method="_on_restart_button_pressed"]
+[connection signal="pressed" from="GameOverUI/MenuButton" to="." method="_on_menu_button_pressed"]
+[connection signal="pressed" from="VictoryUI/VBoxContainer/VictoryMenuButton" to="." method="_on_victory_menu_button_pressed"]
+[connection signal="pressed" from="VictoryUI/VBoxContainer/NextLevelButton" to="." method="_on_next_level_button_pressed"]
+[connection signal="pressed" from="PauseButton" to="." method="_on_pause_button_pressed"]
+[connection signal="pressed" from="PauseUI/VBoxContainer/ResumeButton" to="." method="_on_resume_button_pressed"]
+[connection signal="pressed" from="PauseUI/VBoxContainer/QuitToMenuButton" to="." method="_on_quit_to_menu_button_pressed"]
+[connection signal="pressed" from="SkillsBar/SkillBtn1" to="." method="_on_skill_btn_1_pressed"]
+[connection signal="pressed" from="SkillsBar/SkillBtn2" to="." method="_on_skill_btn_2_pressed"]

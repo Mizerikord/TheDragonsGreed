@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://bjmmas5xvsluv"]
+
+[ext_resource type="Script" uid="uid://brdelktd68o4s" path="res://dragon.gd" id="2_okkjl"]
+[ext_resource type="PackedScene" uid="uid://dq0j5vahxs5bi" path="res://snarad_fire.tscn" id="3_6q553"]
+[ext_resource type="Texture2D" uid="uid://c3f2pvh40ys3o" path="res://images/flame_dragon_list.png" id="3_ya4uk"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pmgwt"]
+radius = 1254.7944
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m300g"]
+atlas = ExtResource("3_ya4uk")
+region = Rect2(359, 22, 179, 194)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i25dj"]
+atlas = ExtResource("3_ya4uk")
+region = Rect2(538, 22, 179, 194)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gfanp"]
+atlas = ExtResource("3_ya4uk")
+region = Rect2(359, 216, 179, 194)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7fxbt"]
+atlas = ExtResource("3_ya4uk")
+region = Rect2(538, 216, 179, 194)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pmgwt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m300g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i25dj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gfanp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7fxbt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i25dj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m300g")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 3.0
+}]
+
+[node name="Dragon_fire" type="Sprite2D" unique_id=1708847868 groups=["fire_dragons"]]
+script = ExtResource("2_okkjl")
+snarad_scene = ExtResource("3_6q553")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=38924223]
+position = Vector2(0, -5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1375021094]
+position = Vector2(9.999999, 9.9999695)
+shape = SubResource("CircleShape2D_pmgwt")
+
+[node name="Timer" type="Timer" parent="." unique_id=1852575402]
+autostart = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=897034349]
+position = Vector2(0, -41.999992)
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_pmgwt")
+autoplay = "default"
+frame = 5
+frame_progress = 0.120866
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://b674wly80bv3u"]
+
+[ext_resource type="Texture2D" uid="uid://cj0lrfrbdl01n" path="res://images/enemies/knight_sprite_1.png" id="1_jlpty"]
+[ext_resource type="Script" uid="uid://bka257pm6ov0b" path="res://enemies.gd" id="1_ohh2q"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ohh2q"]
+atlas = ExtResource("1_jlpty")
+region = Rect2(0, 0, 68, 78)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r6n35"]
+atlas = ExtResource("1_jlpty")
+region = Rect2(68, 0, 68, 78)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4s4xa"]
+atlas = ExtResource("1_jlpty")
+region = Rect2(136, 0, 68, 78)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yxky7"]
+atlas = ExtResource("1_jlpty")
+region = Rect2(204, 0, 68, 78)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6642x"]
+atlas = ExtResource("1_jlpty")
+region = Rect2(272, 0, 68, 78)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pyom5"]
+atlas = ExtResource("1_jlpty")
+region = Rect2(340, 0, 68, 78)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e6ugv"]
+atlas = ExtResource("1_jlpty")
+region = Rect2(408, 0, 68, 78)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3qxxt"]
+atlas = ExtResource("1_jlpty")
+region = Rect2(476, 0, 68, 78)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pmgwt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ohh2q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r6n35")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4s4xa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yxky7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6642x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pyom5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e6ugv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3qxxt")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a1rf7"]
+size = Vector2(50, 61.5)
+
+[node name="Knights" type="PathFollow2D" unique_id=956794263]
+rotates = false
+loop = false
+script = ExtResource("1_ohh2q")
+speed = 80.0
+max_hp = 250.0
+gold_reward = 15
+bestiary_id = "enemy_knight"
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1439915151]
+position = Vector2(-1.1920929e-06, -18.248499)
+scale = Vector2(0.7352941, 0.78849995)
+sprite_frames = SubResource("SpriteFrames_pmgwt")
+autoplay = "default"
+frame_progress = 0.6894621
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1111808213 groups=["enemies"]]
+position = Vector2(3.0123138, 1.9814072)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=985408625]
+position = Vector2(-3.0123138, -19.981407)
+shape = SubResource("RectangleShape2D_a1rf7")
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1114902931]
+modulate = Color(1, 0, 0, 1)
+offset_left = -25.0
+offset_top = -55.0
+offset_right = 25.0
+offset_bottom = -49.084476
+value = 100.0
+show_percentage = false
+
+[node name="SlowTimer" type="Timer" parent="." unique_id=354876711]
+one_shot = true
+
+[node name="PoisonTimer" type="Timer" parent="." unique_id=1773078488]

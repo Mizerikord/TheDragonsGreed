@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://cqfvw1ibxggu1"]
+
+[ext_resource type="Script" uid="uid://brdelktd68o4s" path="res://dragon.gd" id="2_tu7wl"]
+[ext_resource type="PackedScene" uid="uid://bg2lnd8u7hdq6" path="res://snarad_ice.tscn" id="3_1rk82"]
+[ext_resource type="Texture2D" uid="uid://cws1wwt1arcoj" path="res://images/ice_dragon-list.png" id="3_tu7wl"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pmgwt"]
+radius = 1254.7944
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_meesk"]
+atlas = ExtResource("3_tu7wl")
+region = Rect2(0, 260, 270, 260)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1rk82"]
+atlas = ExtResource("3_tu7wl")
+region = Rect2(270, 260, 270, 260)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0np6r"]
+atlas = ExtResource("3_tu7wl")
+region = Rect2(540, 260, 270, 260)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q182w"]
+atlas = ExtResource("3_tu7wl")
+region = Rect2(0, 0, 270, 260)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_a71w4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_meesk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1rk82")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0np6r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q182w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1rk82")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_meesk")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 3.0
+}]
+
+[node name="ice_dragon" type="Sprite2D" unique_id=1708847868 groups=["ice_dragons"]]
+script = ExtResource("2_tu7wl")
+snarad_scene = ExtResource("3_1rk82")
+attack_range = 350.0
+
+[node name="Area2D" type="Area2D" parent="." unique_id=38924223]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1375021094]
+position = Vector2(9.999999, 9.9999695)
+shape = SubResource("CircleShape2D_pmgwt")
+
+[node name="Timer" type="Timer" parent="." unique_id=1852575402]
+autostart = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=954295388]
+position = Vector2(0, -42.00001)
+scale = Vector2(0.4, 0.4)
+sprite_frames = SubResource("SpriteFrames_a71w4")
+autoplay = "default"
+frame_progress = 0.11034436
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

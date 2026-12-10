@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://cdon6g062t1fh"]
+
+[ext_resource type="Script" uid="uid://bka257pm6ov0b" path="res://enemies.gd" id="1_iu2mq"]
+[ext_resource type="Texture2D" uid="uid://b3a68jjlqjpap" path="res://images/enemies/knight_on_horse_sprite.png" id="2_iu2mq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l2y6f"]
+atlas = ExtResource("2_iu2mq")
+region = Rect2(250, 0, 250, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_llifk"]
+atlas = ExtResource("2_iu2mq")
+region = Rect2(0, 0, 250, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5wvxs"]
+atlas = ExtResource("2_iu2mq")
+region = Rect2(250, 250, 250, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vaavy"]
+atlas = ExtResource("2_iu2mq")
+region = Rect2(0, 250, 250, 250)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pmgwt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l2y6f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_llifk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5wvxs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vaavy")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pmgwt"]
+size = Vector2(79.02323, 59.212784)
+
+[node name="Knight_on_horse" type="PathFollow2D" unique_id=2005051570]
+rotation = 0.0061854883
+rotates = false
+loop = false
+script = ExtResource("1_iu2mq")
+speed = 150.0
+max_hp = 350.0
+gold_reward = 20
+bestiary_id = "enemy_knight_on_horse"
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=799853334]
+position = Vector2(0.09698433, -13.987072)
+scale = Vector2(0.31247762, 0.23665972)
+sprite_frames = SubResource("SpriteFrames_pmgwt")
+autoplay = "default"
+frame = 2
+frame_progress = 0.4607763
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1442017209 groups=["enemies"]]
+position = Vector2(3.0123138, 1.9814072)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=20380343]
+position = Vector2(-2.5989203, -15.761299)
+shape = SubResource("RectangleShape2D_pmgwt")
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=585573630]
+modulate = Color(0.99999994, 0.26699653, 0.1158204, 1)
+offset_left = -38.79847
+offset_top = -55.83811
+offset_right = 40.147774
+offset_bottom = -43.584503
+value = 100.0
+show_percentage = false
+
+[node name="SlowTimer" type="Timer" parent="." unique_id=1830590473]
+one_shot = true
+
+[node name="PoisonTimer" type="Timer" parent="." unique_id=1758936533]
+
+[connection signal="timeout" from="SlowTimer" to="." method="_on_slow_timer_timeout"]
+[connection signal="timeout" from="PoisonTimer" to="." method="_on_poison_timer_timeout"]

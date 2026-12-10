@@ -1,0 +1,105 @@
+[gd_scene format=3 uid="uid://77b0kmc32uvq"]
+
+[ext_resource type="Script" uid="uid://bka257pm6ov0b" path="res://enemies.gd" id="1_6trwa"]
+[ext_resource type="Texture2D" uid="uid://c3srf3qh8ojcf" path="res://images/enemies/wolf.png" id="2_6trwa"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8rgm2"]
+atlas = ExtResource("2_6trwa")
+region = Rect2(332, 138, 83, 138)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ol4uw"]
+atlas = ExtResource("2_6trwa")
+region = Rect2(415, 138, 83, 138)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sbym6"]
+atlas = ExtResource("2_6trwa")
+region = Rect2(166, 138, 83, 138)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_btw7w"]
+atlas = ExtResource("2_6trwa")
+region = Rect2(83, 138, 83, 138)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2rpk5"]
+atlas = ExtResource("2_6trwa")
+region = Rect2(249, 0, 83, 138)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nmsm7"]
+atlas = ExtResource("2_6trwa")
+region = Rect2(332, 0, 83, 138)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0dv2g"]
+atlas = ExtResource("2_6trwa")
+region = Rect2(415, 0, 83, 138)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pmgwt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8rgm2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ol4uw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sbym6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_btw7w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2rpk5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nmsm7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0dv2g")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pmgwt"]
+size = Vector2(28.00565, 30.5489)
+
+[node name="Wolf" type="PathFollow2D" unique_id=2005051570]
+rotation = 0.0061854883
+rotates = false
+loop = false
+script = ExtResource("1_6trwa")
+speed = 175.0
+max_hp = 200.0
+gold_reward = 40
+bestiary_id = "enemy_wolf"
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1774139811]
+position = Vector2(-0.20669031, -14.971954)
+scale = Vector2(0.33419803, 0.31682622)
+sprite_frames = SubResource("SpriteFrames_pmgwt")
+autoplay = "default"
+frame_progress = 0.6469776
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1442017209 groups=["enemies"]]
+position = Vector2(4.012295, 1.9752218)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=20380343]
+position = Vector2(-4.105076, -10.700312)
+shape = SubResource("RectangleShape2D_pmgwt")
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=585573630]
+modulate = Color(1, 0, 0, 1)
+offset_left = -14.413937
+offset_top = -31.900421
+offset_right = 14.164471
+offset_bottom = -25.984898
+value = 100.0
+show_percentage = false
+
+[node name="SlowTimer" type="Timer" parent="." unique_id=1080630821]
+one_shot = true
+
+[node name="PoisonTimer" type="Timer" parent="." unique_id=102267255]
+
+[connection signal="timeout" from="SlowTimer" to="." method="_on_slow_timer_timeout"]
+[connection signal="timeout" from="PoisonTimer" to="." method="_on_poison_timer_timeout"]

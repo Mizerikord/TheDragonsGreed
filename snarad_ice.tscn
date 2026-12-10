@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://bg2lnd8u7hdq6"]
+
+[ext_resource type="Script" uid="uid://c18ejfdyotq1k" path="res://snarad_ice.gd" id="1_uebhh"]
+[ext_resource type="Texture2D" uid="uid://cq45iuj7wge44" path="res://images/ice_bolt_200.png" id="2_uebhh"]
+[ext_resource type="AudioStream" uid="uid://5fhfg0yfn3xa" path="res://sounds/ice_bolt.ogg" id="3_l1pgm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l1pgm"]
+size = Vector2(29, 11)
+
+[node name="Snarad_ice" type="Area2D" unique_id=385715646]
+modulate = Color(0, 0.49019608, 1, 1)
+script = ExtResource("1_uebhh")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1617670574]
+z_index = -1
+position = Vector2(0, -0.15)
+scale = Vector2(0.15, 0.1487705)
+texture = ExtResource("2_uebhh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1513350482]
+position = Vector2(-0.5, -0.5)
+shape = SubResource("RectangleShape2D_l1pgm")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1217293959]
+stream = ExtResource("3_l1pgm")
+volume_db = -8.0
+autoplay = true
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

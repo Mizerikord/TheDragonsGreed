@@ -1,0 +1,71 @@
+<svg xmlns="http://w3.org" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Градиенты для объема и игрового стиля -->
+    <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF3B30"/>
+      <stop offset="100%" stop-color="#990000"/>
+    </linearGradient>
+    <linearGradient id="wingGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FF6B4A"/>
+      <stop offset="100%" stop-color="#B31217"/>
+    </linearGradient>
+    <linearGradient id="bellyGrad" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFD166"/>
+      <stop offset="100%" stop-color="#F77F00"/>
+    </linearGradient>
+    <linearGradient id="hornGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4A4E69"/>
+      <stop offset="100%" stop-color="#F2E9E4"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Заднее крыло -->
+  <path d="M230,220 C160,120 60,130 30,190 C70,185 100,205 110,235 C135,220 165,225 180,255 C195,235 215,240 230,260 Z" fill="#800000"/>
+
+  <!-- Хвост с шипом -->
+  <path d="M290,390 C380,440 460,380 470,290 C445,350 380,385 310,350 Z" fill="url(#bodyGrad)"/>
+  <polygon points="470,290 450,265 495,255 480,295" fill="url(#bellyGrad)"/>
+
+  <!-- Тело и шея -->
+  <path d="M210,160 C190,230 180,330 230,410 C270,450 340,420 330,360 C320,300 280,250 285,170 Z" fill="url(#bodyGrad)"/>
+
+  <!-- Брюшко (чешуя) -->
+  <path d="M210,220 C195,280 205,350 245,405 C265,380 265,290 250,220 Z" fill="url(#bellyGrad)"/>
+  <!-- Полоски на брюшке -->
+  <path d="M204,255 Q230,265 253,255 M202,295 Q232,305 257,295 M208,335 Q235,345 258,335 M222,375 Q240,382 252,375" stroke="#D62828" stroke-width="4" fill="none" stroke-linecap="round"/>
+
+  <!-- Шипы на спине -->
+  <polygon points="285,180 315,175 290,205" fill="#FFD166"/>
+  <polygon points="292,220 325,220 298,248" fill="#FFD166"/>
+  <polygon points="305,265 340,270 312,295" fill="#FFD166"/>
+  <polygon points="320,310 355,320 325,340" fill="#FFD166"/>
+
+  <!-- Переднее крыло -->
+  <path d="M265,230 C330,110 440,110 480,180 C435,175 405,200 395,235 C365,215 335,225 320,260 C300,240 280,245 265,270 Z" fill="url(#wingGrad)" stroke="#780000" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Костяк крыла -->
+  <path d="M265,230 C320,145 410,130 480,180" fill="none" stroke="#FF9F1C" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Рога -->
+  <path d="M245,115 C275,70 320,55 350,75 C315,85 285,105 265,130 Z" fill="url(#hornGrad)"/>
+  <path d="M225,110 C245,65 280,45 305,60 C275,75 255,95 240,120 Z" fill="#8D99AE"/>
+
+  <!-- Голова и морда -->
+  <path d="M140,145 C140,115 190,100 245,110 C275,115 285,150 265,175 C240,195 195,185 175,180 L145,175 C135,170 135,155 140,145 Z" fill="url(#bodyGrad)"/>
+  
+  <!-- Нижняя челюсть -->
+  <path d="M155,176 L215,182 L195,196 L158,188 Z" fill="#990000"/>
+
+  <!-- Клык и ноздря -->
+  <polygon points="162,176 168,188 174,177" fill="#FFFFFF"/>
+  <circle cx="152" cy="150" r="3.5" fill="#4A0000"/>
+
+  <!-- Глаз -->
+  <polygon points="195,135 225,125 220,148 198,148" fill="#FFD166"/>
+  <ellipse cx="212" cy="137" rx="3" ry="8" fill="#1D1E2C"/>
+  <!-- Блик в глазу -->
+  <circle cx="210" cy="133" r="2" fill="#FFFFFF"/>
+
+  <!-- Огонь из пасти (декоративный) -->
+  <path d="M135,172 C105,165 80,180 65,170 C75,190 105,195 138,182 Z" fill="#FF9F1C" opacity="0.9"/>
+  <path d="M135,175 C115,172 95,180 85,176 C95,186 115,188 136,180 Z" fill="#FFFF3F"/>
+</svg>

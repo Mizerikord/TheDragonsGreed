@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://5c80yj4elf8i"]
+
+[ext_resource type="Script" uid="uid://bka257pm6ov0b" path="res://enemies.gd" id="1_uo40p"]
+[ext_resource type="Texture2D" uid="uid://dnopnv4ufiepe" path="res://images/enemies/golem.png" id="2_uo40p"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m6pht"]
+atlas = ExtResource("2_uo40p")
+region = Rect2(125, 123, 125, 123)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i6v8o"]
+atlas = ExtResource("2_uo40p")
+region = Rect2(250, 0, 125, 123)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sodic"]
+atlas = ExtResource("2_uo40p")
+region = Rect2(0, 123, 125, 123)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gcfva"]
+atlas = ExtResource("2_uo40p")
+region = Rect2(0, 0, 125, 123)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pmgwt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m6pht")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i6v8o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sodic")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gcfva")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i6v8o")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pmgwt"]
+size = Vector2(47.573315, 61.958603)
+
+[node name="Golem" type="PathFollow2D" unique_id=2005051570]
+rotation = 0.0061854883
+rotates = false
+loop = false
+script = ExtResource("1_uo40p")
+speed = 60.0
+max_hp = 800.0
+gold_reward = 30
+bestiary_id = "enemy_golem"
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1774139811]
+position = Vector2(1.6353722, -16.890398)
+scale = Vector2(0.3765462, 0.49614534)
+sprite_frames = SubResource("SpriteFrames_pmgwt")
+autoplay = "default"
+frame_progress = 0.42267442
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1442017209 groups=["enemies"]]
+position = Vector2(4.012295, 1.9752218)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=20380343]
+position = Vector2(-2.7128353, -19.10943)
+shape = SubResource("RectangleShape2D_pmgwt")
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=585573630]
+modulate = Color(1, 0, 0, 1)
+offset_left = -23.345945
+offset_top = -55.856663
+offset_right = 26.170206
+offset_bottom = -49.94114
+value = 100.0
+show_percentage = false
+
+[node name="SlowTimer" type="Timer" parent="." unique_id=1080630821]
+one_shot = true
+
+[node name="PoisonTimer" type="Timer" parent="." unique_id=102267255]
+
+[connection signal="timeout" from="SlowTimer" to="." method="_on_slow_timer_timeout"]
+[connection signal="timeout" from="PoisonTimer" to="." method="_on_poison_timer_timeout"]

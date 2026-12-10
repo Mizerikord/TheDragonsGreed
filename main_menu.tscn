@@ -1,0 +1,281 @@
+[gd_scene format=3 uid="uid://bvrmql8r24xfw"]
+
+[ext_resource type="Script" uid="uid://da2a70htxqsaj" path="res://main_menu.gd" id="1_06t4h"]
+[ext_resource type="Texture2D" uid="uid://c8cpykyd2e8mv" path="res://images/gems/rubun.png" id="2_glbon"]
+[ext_resource type="Texture2D" uid="uid://qc4drywst2bj" path="res://images/gems/sapfir.png" id="3_nlkkf"]
+[ext_resource type="Texture2D" uid="uid://ct7v6mdfljaip" path="res://images/gems/izumrud.png" id="4_qe12f"]
+[ext_resource type="Texture2D" uid="uid://c3cylws3sid4" path="res://images/gems/yantar.png" id="5_8qtwp"]
+[ext_resource type="AudioStream" uid="uid://cv3crls80ehpk" path="res://sounds/bgsound.ogg" id="6_nlkkf"]
+
+[node name="MainMenu" type="Control" unique_id=183859683]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_06t4h")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1956186615]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(7.775572e-08, 0, 0.11936147, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1882696578]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=918448167]
+layout_mode = 2
+theme_override_font_sizes/font_size = 42
+text = "THE DRAGON'S GREED"
+horizontal_alignment = 1
+
+[node name="GemsBar" type="HBoxContainer" parent="VBoxContainer" unique_id=2079372822]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/GemsBar" unique_id=2004142325]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+texture = ExtResource("2_glbon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RubyCount" type="Label" parent="VBoxContainer/GemsBar" unique_id=2038798428]
+layout_mode = 2
+
+[node name="TextureRect2" type="TextureRect" parent="VBoxContainer/GemsBar" unique_id=694854932]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+texture = ExtResource("3_nlkkf")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SapphireCount" type="Label" parent="VBoxContainer/GemsBar" unique_id=1478879265]
+layout_mode = 2
+
+[node name="TextureRect3" type="TextureRect" parent="VBoxContainer/GemsBar" unique_id=115642542]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+texture = ExtResource("4_qe12f")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EmeraldCount" type="Label" parent="VBoxContainer/GemsBar" unique_id=948705173]
+layout_mode = 2
+
+[node name="TextureRect4" type="TextureRect" parent="VBoxContainer/GemsBar" unique_id=1544358495]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+texture = ExtResource("5_8qtwp")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="AmberCount" type="Label" parent="VBoxContainer/GemsBar" unique_id=897739871]
+layout_mode = 2
+
+[node name="GridContainer" type="GridContainer" parent="VBoxContainer" unique_id=780748259]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/h_separation = 15
+theme_override_constants/v_separation = 15
+columns = 2
+
+[node name="BtnFireUp" type="Button" parent="VBoxContainer/GridContainer" unique_id=86561707]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/icon_max_width = 40
+theme_override_font_sizes/font_size = 12
+expand_icon = true
+
+[node name="BtnIceUp" type="Button" parent="VBoxContainer/GridContainer" unique_id=265782049]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/icon_max_width = 40
+theme_override_font_sizes/font_size = 12
+expand_icon = true
+
+[node name="BtnPoisonUp" type="Button" parent="VBoxContainer/GridContainer" unique_id=602758968]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/icon_max_width = 40
+theme_override_font_sizes/font_size = 12
+expand_icon = true
+
+[node name="BtnLightningUp" type="Button" parent="VBoxContainer/GridContainer" unique_id=146393136]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/icon_max_width = 40
+theme_override_font_sizes/font_size = 12
+expand_icon = true
+
+[node name="EquippedBox" type="HBoxContainer" parent="VBoxContainer" unique_id=1720375842]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Slot1Btn" type="Button" parent="VBoxContainer/EquippedBox" unique_id=572777189]
+custom_minimum_size = Vector2(110, 80)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.77871734, 0, 1)
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="Slot2Btn" type="Button" parent="VBoxContainer/EquippedBox" unique_id=727996130]
+custom_minimum_size = Vector2(110, 80)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.77871734, 0, 1)
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="BestiaryButton" type="Button" parent="VBoxContainer/EquippedBox" unique_id=565344576]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Бестиарий"
+
+[node name="Label2" type="Label" parent="VBoxContainer" unique_id=146864134]
+layout_mode = 2
+text = "Выбранные скиллы (нажмите ниже, чтобы сменить):"
+
+[node name="AllSkillsBox" type="HBoxContainer" parent="VBoxContainer" unique_id=1437355702]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="BtnSkillSlow" type="Button" parent="VBoxContainer/AllSkillsBox" unique_id=1626951560]
+custom_minimum_size = Vector2(75, 55)
+layout_mode = 2
+theme_override_colors/font_color = Color(3.1766297e-06, 0.592867, 0.5928669, 1)
+theme_override_font_sizes/font_size = 12
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="BtnSkillDamage" type="Button" parent="VBoxContainer/AllSkillsBox" unique_id=1043297549]
+custom_minimum_size = Vector2(75, 55)
+layout_mode = 2
+theme_override_colors/font_color = Color(3.1766297e-06, 0.592867, 0.5928669, 1)
+theme_override_font_sizes/font_size = 12
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="BtnSkillFear" type="Button" parent="VBoxContainer/AllSkillsBox" unique_id=980234103]
+custom_minimum_size = Vector2(75, 55)
+layout_mode = 2
+theme_override_colors/font_color = Color(3.1766297e-06, 0.592867, 0.5928669, 1)
+theme_override_font_sizes/font_size = 12
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="BtnSkillGold" type="Button" parent="VBoxContainer/AllSkillsBox" unique_id=755865996]
+custom_minimum_size = Vector2(75, 55)
+layout_mode = 2
+theme_override_colors/font_color = Color(3.1766297e-06, 0.592867, 0.5928669, 1)
+theme_override_font_sizes/font_size = 12
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="BtnSkillStun" type="Button" parent="VBoxContainer/AllSkillsBox" unique_id=1928853737]
+custom_minimum_size = Vector2(75, 55)
+layout_mode = 2
+theme_override_colors/font_color = Color(3.1766297e-06, 0.592867, 0.5928669, 1)
+theme_override_font_sizes/font_size = 12
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="BtnSkillHaste" type="Button" parent="VBoxContainer/AllSkillsBox" unique_id=2073471525]
+custom_minimum_size = Vector2(75, 55)
+layout_mode = 2
+theme_override_colors/font_color = Color(3.1766297e-06, 0.592867, 0.5928669, 1)
+theme_override_font_sizes/font_size = 12
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="PlayButton" type="Button" parent="VBoxContainer" unique_id=1642233685]
+z_index = 1
+custom_minimum_size = Vector2(250, 60)
+layout_mode = 2
+theme_override_colors/font_focus_color = Color(0, 1, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0.9490196, 0, 1)
+text = "В БОЙ!"
+
+[node name="LevelsBox" type="HBoxContainer" parent="VBoxContainer" unique_id=724136679]
+layout_mode = 2
+
+[node name="BtnLevel1" type="Button" parent="VBoxContainer/LevelsBox" unique_id=943831867]
+layout_mode = 2
+text = "«Карта 1: Весна (20 волн)»"
+
+[node name="BtnLevel2" type="Button" parent="VBoxContainer/LevelsBox" unique_id=1926958040]
+layout_mode = 2
+text = "«Карта 2: Лето (20 волн)»"
+
+[node name="BtnLevel3" type="Button" parent="VBoxContainer/LevelsBox" unique_id=442143067]
+layout_mode = 2
+text = "«Карта 3: Осень (20 волн)»"
+
+[node name="BtnLevel4" type="Button" parent="VBoxContainer/LevelsBox" unique_id=769592683]
+layout_mode = 2
+text = "«Карта 4: Зима (20 волн)»"
+
+[node name="BtnLevel5" type="Button" parent="VBoxContainer/LevelsBox" unique_id=1546608381]
+layout_mode = 2
+text = "«Карта 5: Вулкан (20 волн)»"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1217699544]
+process_mode = 3
+stream = ExtResource("6_nlkkf")
+volume_db = -10.0
+autoplay = true
+
+[node name="SupportButton" type="Button" parent="." unique_id=1093308082]
+layout_mode = 0
+offset_left = 1064.0
+offset_top = 664.0
+offset_right = 1259.0
+offset_bottom = 695.0
+text = "❤️ Поддержать автора"
+
+[connection signal="pressed" from="VBoxContainer/GridContainer/BtnFireUp" to="." method="_on_btn_fire_up_pressed"]
+[connection signal="pressed" from="VBoxContainer/GridContainer/BtnIceUp" to="." method="_on_btn_ice_up_pressed"]
+[connection signal="pressed" from="VBoxContainer/GridContainer/BtnPoisonUp" to="." method="_on_btn_poison_up_pressed"]
+[connection signal="pressed" from="VBoxContainer/GridContainer/BtnLightningUp" to="." method="_on_btn_lightning_up_pressed"]
+[connection signal="pressed" from="VBoxContainer/EquippedBox/BestiaryButton" to="." method="_on_bestiary_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/AllSkillsBox/BtnSkillSlow" to="." method="_on_btn_skill_slow_pressed"]
+[connection signal="pressed" from="VBoxContainer/AllSkillsBox/BtnSkillDamage" to="." method="_on_btn_skill_damage_pressed"]
+[connection signal="pressed" from="VBoxContainer/AllSkillsBox/BtnSkillFear" to="." method="_on_btn_skill_fear_pressed"]
+[connection signal="pressed" from="VBoxContainer/AllSkillsBox/BtnSkillGold" to="." method="_on_btn_skill_gold_pressed"]
+[connection signal="pressed" from="VBoxContainer/AllSkillsBox/BtnSkillStun" to="." method="_on_btn_skill_stun_pressed"]
+[connection signal="pressed" from="VBoxContainer/AllSkillsBox/BtnSkillHaste" to="." method="_on_btn_skill_haste_pressed"]
+[connection signal="pressed" from="VBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/LevelsBox/BtnLevel1" to="." method="_on_btn_level_1_pressed"]
+[connection signal="pressed" from="VBoxContainer/LevelsBox/BtnLevel2" to="." method="_on_btn_level_2_pressed"]
+[connection signal="pressed" from="VBoxContainer/LevelsBox/BtnLevel3" to="." method="_on_btn_level_3_pressed"]
+[connection signal="pressed" from="VBoxContainer/LevelsBox/BtnLevel4" to="." method="_on_btn_level_4_pressed"]
+[connection signal="pressed" from="VBoxContainer/LevelsBox/BtnLevel5" to="." method="_on_btn_level_5_pressed"]
+[connection signal="pressed" from="SupportButton" to="." method="_on_support_button_pressed"]
